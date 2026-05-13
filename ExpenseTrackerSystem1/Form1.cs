@@ -4,9 +4,9 @@ using BCrypt;
 
 namespace ExpenseTrackerSystem1
 {
-    public partial class Form1 : Form
+    public partial class ExpenseTrackerSystem : Form
     {
-        public Form1()
+        public ExpenseTrackerSystem()
         {
             InitializeComponent();
 
@@ -23,6 +23,7 @@ namespace ExpenseTrackerSystem1
         {
             welcome.Visible = true;
             Login.Visible = false;
+            welcome.BringToFront();
 
         }
 
@@ -63,7 +64,7 @@ namespace ExpenseTrackerSystem1
 
         private void LoginBtn_Click(object sender, EventArgs e)
         {
-            //MessageBox.Show("Clicked");
+
             ShowLoginPanel();
 
         }
@@ -86,30 +87,44 @@ namespace ExpenseTrackerSystem1
         private void LoginTotabBtn_Click(object sender, EventArgs e)
         {
 
+
+
             if (string.IsNullOrWhiteSpace(Usernametxt.Text) ||
                 string.IsNullOrWhiteSpace(Passwordtxt.Text))
             {
                 loginerro.Text = "Please enter username and password!";
                 loginerro.ForeColor = Color.Red;
-                
+
                 return;
             }
 
             try
             {
+
+
+                //Create the connection object
                 using (SqlConnection con = new SqlConnection(
                     @"Data Source=DESKTOP-4C97IJ9\SQLEXPRESS;
               Initial Catalog=ExpenseTrackerSystem;
               Integrated Security=True;
               Encrypt=True;
               TrustServerCertificate=True"))
+                //
                 {
                     string query = @$"SELECT user_name, password 
                              FROM Users 
                              WHERE user_name = '{Usernametxt.Text}';";
 
+
+                    // Pass the connection to the command object
+                    // connection to execute the command
+
+
+                    //using use It closes the connection automatically
                     using (SqlCommand cmd = new SqlCommand(query, con))
+                    //
                     {
+                        // Open the connection
                         con.Open();
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -120,10 +135,26 @@ namespace ExpenseTrackerSystem1
                                 {
                                     // user exists
                                     loginerro.Text = "Login Successful!";
+
                                     loginerro.ForeColor = Color.Green;
+
                                     return;
+                                    //if ()
+                                    //{
+                                    //    {
+                                    //        ShowMainTab();
+                                    //    }
+                                    //}
+
+
+
+
                                 }
+
+
+
                                 else
+
                                 {
                                     // no matching record
                                     MessageBox.Show("");
@@ -132,13 +163,11 @@ namespace ExpenseTrackerSystem1
                                     return;
                                 }
 
-                                ShowMainTab();
+
+
                             }
-                            else
-                            {
-                                // no matching record
-                                MessageBox.Show("Invalid username or password!");
-                            }
+
+
                         }
                     }
                 }
@@ -147,6 +176,7 @@ namespace ExpenseTrackerSystem1
             {
                 MessageBox.Show("Error: " + ex.Message);
             }
+
         }
 
 
@@ -170,7 +200,7 @@ namespace ExpenseTrackerSystem1
        string.IsNullOrWhiteSpace(CpasswordTxt.Text) ||
        string.IsNullOrWhiteSpace(CConfirmTxt.Text))
             {
-                
+
                 errortxt.Text = "Please fill all fields!";
                 errortxt.ForeColor = Color.Red;
                 return;
@@ -185,11 +215,13 @@ namespace ExpenseTrackerSystem1
                 errortxt.Text = "Passwords do not match!";
                 errortxt.ForeColor = Color.Red;
                 return;
-               
+
             }
 
             try
             {
+
+                //Create the connection object
                 SqlConnection con = new SqlConnection("Data Source=DESKTOP-4C97IJ9\\SQLEXPRESS;Initial Catalog=ExpenseTrackerSystem;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
                 string query = @$"INSERT INTO Users 
                         (first_name, last_name, email, user_name, password, age) 
@@ -211,13 +243,13 @@ namespace ExpenseTrackerSystem1
                 cmd.ExecuteNonQuery();
                 con.Close();
 
-                
+
                 errortxt.Text = "Account created successfully!!";
                 errortxt.ForeColor = Color.Green;
                 return;
 
                 // 👉 Go to Login Panel/Form
-                ShowLoginPanel();   // if using panels
+                // if using panels
 
                 // OR if using forms:
                 // Login login = new Login();
@@ -231,6 +263,46 @@ namespace ExpenseTrackerSystem1
         }
 
         private void label15_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MainTab_DrawItem(object sender, DrawItemEventArgs e)
+        {
+
+        }
+
+        private void cmbType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label28_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label43_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label61_Click(object sender, EventArgs e)
         {
 
         }
